@@ -1,0 +1,31 @@
+═══════════════════════════════════════════════════════════════
+   AI AGRICULTURE ASSISTANT - QUICK ACCESS LINK
+═══════════════════════════════════════════════════════════════
+
+🌐 DIRECT SERVER LINK:
+   http://localhost:5001
+
+📋 COPY THIS LINK TO YOUR BROWSER:
+   http://localhost:5001
+
+🚀 QUICK LAUNCH:
+   Double-click "LAUNCH_APP.html" file to open in browser
+
+📁 FILE LOCATION:
+   /Users/vikramfakke/Downloads/Sustainable AI agriculture /LAUNCH_APP.html
+
+═══════════════════════════════════════════════════════════════
+   FEATURES AVAILABLE:
+═══════════════════════════════════════════════════════════════
+
+✅ Advanced Disease Detection (with detailed analysis)
+✅ Weather & Yield Prediction
+✅ Soil Quality Analysis
+✅ Market Prices
+✅ Voice Assistant
+✅ Crop Recommendations
+✅ Water Management
+✅ Sustainable Farming Tips
+
+═══════════════════════════════════════════════════════════════
+

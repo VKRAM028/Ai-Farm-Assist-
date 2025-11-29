@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch AI Agriculture Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #27ae60, #229954);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .launcher-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            color: #27ae60;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .launch-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+            margin-bottom: 1rem;
+        }
+        
+        .launch-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.5);
+        }
+        
+        .server-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .server-info strong {
+            color: #27ae60;
+        }
+        
+        .status {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #2ecc71;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .instructions {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: #27ae60;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .instructions ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .instructions li {
+            padding: 0.5rem 0;
+            color: #666;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .instructions li:before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="launcher-container">
+        <div class="logo">🌱</div>
+        <h1>AI Agriculture Assistant</h1>
+        <p>Your Smart Partner in Sustainable Agriculture</p>
+        
+        <a href="http://localhost:5001" class="launch-btn" onclick="window.open('http://localhost:5001', '_blank'); return false;">
+            🚀 Launch Application
+        </a>
+        
+        <div class="server-info">
+            <span class="status"></span>
+            <strong>Server Status:</strong> Running<br>
+            <strong>URL:</strong> <a href="http://localhost:5001" style="color: #27ae60;">http://localhost:5001</a>
+        </div>
+        
+        <div class="instructions">
+            <h3>Quick Start:</h3>
+            <ul>
+                <li>Make sure Flask server is running</li>
+                <li>Click "Launch Application" button above</li>
+                <li>Or copy the URL to your browser</li>
+                <li>Start using all AI-powered features!</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // Auto-check server status
+        fetch('http://localhost:5001/api/market-prices')
+            .then(response => {
+                if (response.ok) {
+                    document.querySelector('.status').style.background = '#2ecc71';
+                } else {
+                    document.querySelector('.status').style.background = '#e74c3c';
+                    document.querySelector('.server-info strong').textContent = 'Server Status: Error';
+                }
+            })
+            .catch(error => {
+                document.querySelector('.status').style.background = '#e74c3c';
+                document.querySelector('.server-info').innerHTML = 
+                    '<span class="status"></span><strong>Server Status:</strong> Not Running<br>' +
+                    '<small style="color: #e74c3c;">Please start the server first: cd backend && python3 app.py</small>';
+            });
+    </script>
+</body>
+</html>
+

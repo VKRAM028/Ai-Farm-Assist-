@@ -1,0 +1,15 @@
+🌾 AgriAI - Smart Farm Assistant
+
+📱 ONE-CLICK ACCESS:
+
+1. Double-click this file: OPEN_HERE.html
+   OR
+2. Copy and paste this link in your browser:
+   http://localhost:5001
+
+🔗 Direct Link:
+http://localhost:5001
+
+💡 Quick Tip:
+- Make sure the server is running
+- If link doesn't work, check if server is on port 5001

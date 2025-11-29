@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriAI - Quick Launch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        .launch-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 20px 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            font-weight: bold;
+        }
+        .launch-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+        .launch-btn:active {
+            transform: translateY(-1px);
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            color: #495057;
+        }
+        .info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .info p {
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+        .status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+        .status.online {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🌾</div>
+        <h1>AgriAI</h1>
+        <p class="subtitle">Smart Farm Assistant</p>
+        
+        <a href="http://localhost:5001" target="_blank" class="launch-btn">
+            🚀 Launch Application
+        </a>
+        
+        <div class="info">
+            <h3>📋 Quick Info</h3>
+            <p><strong>URL:</strong> http://localhost:5001</p>
+            <p><strong>Port:</strong> 5001</p>
+            <p><strong>Status:</strong> <span id="status" class="status">Checking...</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Check server status
+        fetch('http://localhost:5001')
+            .then(response => {
+                const statusEl = document.getElementById('status');
+                if (response.ok) {
+                    statusEl.textContent = '✅ Online';
+                    statusEl.className = 'status online';
+                } else {
+                    statusEl.textContent = '⚠️ Server Error';
+                    statusEl.className = 'status offline';
+                }
+            })
+            .catch(error => {
+                const statusEl = document.getElementById('status');
+                statusEl.textContent = '❌ Offline - Start Server';
+                statusEl.className = 'status offline';
+            });
+    </script>
+</body>
+</html>
+

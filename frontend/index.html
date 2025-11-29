@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriAI - Smart Farm Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <i class="fas fa-leaf logo-icon"></i>
+                <h1>AI Farm Assistant</h1>
+            </div>
+            <p class="subtitle">Your Smart Partner in Sustainable Agriculture</p>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="cards-grid">
+            <!-- 1. Disease Detection -->
+            <div class="card" onclick="openModal('disease-modal')">
+                <div class="icon-box green">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>Disease Detection</h3>
+                <p>Scan crops to identify diseases instantly</p>
+            </div>
+
+            <!-- 2. Weather Forecast -->
+            <div class="card" onclick="openModal('weather-modal')">
+                <div class="icon-box yellow">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <h3>Weather Forecast</h3>
+                <p>Get accurate weather predictions</p>
+            </div>
+
+            <!-- 3. Soil Quality -->
+            <div class="card" onclick="openModal('soil-modal')">
+                <div class="icon-box green">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>Soil Quality</h3>
+                <p>Analyze soil health and get recommendations</p>
+            </div>
+
+            <!-- 4. Market Prices -->
+            <div class="card" onclick="openModal('market-modal')">
+                <div class="icon-box yellow">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Market Prices</h3>
+                <p>Check current commodity prices</p>
+            </div>
+
+            <!-- 5. Voice Assistant -->
+            <div class="card" onclick="openModal('voice-modal')">
+                <div class="icon-box green">
+                    <i class="fas fa-microphone"></i>
+                </div>
+                <h3>Voice Assistant</h3>
+                <p>Get help in your language</p>
+            </div>
+
+            <!-- 6. Alerts -->
+            <div class="card" onclick="openModal('alerts-modal')">
+                <div class="icon-box green">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3>Alerts</h3>
+                <p>Stay updated with important notifications</p>
+            </div>
+
+            <!-- 7. Yield Prediction -->
+            <div class="card" onclick="openModal('yield-modal')">
+                <div class="icon-box yellow">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>Yield Prediction</h3>
+                <p>Estimate your crop yield</p>
+            </div>
+        </div>
+
+        <!-- Modals -->
+
+        <!-- Disease Modal -->
+        <div id="disease-modal" class="modal">
+            <div class="modal-content disease-detector-modal">
+                <!-- Header -->
+                <div class="disease-header">
+                    <div class="header-left">
+                        <i class="fas fa-arrow-left" onclick="closeModal('disease-modal')" style="cursor: pointer; margin-right: 10px;"></i>
+                        <span class="header-title">AgriAI</span>
+                    </div>
+                    <span class="close" onclick="closeModal('disease-modal')" style="cursor: pointer; font-size: 28px; font-weight: bold; color: white; padding: 5px 10px; line-height: 1; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">&times;</span>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="disease-detector-content">
+                    <h2 class="disease-title">
+                        <i class="fas fa-camera"></i> Disease Detector
+                    </h2>
+                    
+                    <!-- Image Capture Card -->
+                    <div class="capture-card">
+                        <div class="camera-preview" id="camera-preview">
+                            <i class="fas fa-camera camera-placeholder"></i>
+                            <div class="image-preview-container" id="image-preview-container" style="display: none;">
+                                <img id="preview-image" src="" alt="Preview">
+                                <button class="remove-image" onclick="removeImage()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="capture-instruction">Take a clear photo of the affected leaf</p>
+                        
+                        <!-- Action Buttons -->
+                        <div class="capture-buttons">
+                            <button class="btn-take-photo" onclick="takePhoto()">
+                                <i class="fas fa-camera"></i> Take Photo
+                            </button>
+                            <button class="btn-upload-photo" onclick="uploadPhoto()">
+                                <i class="fas fa-upload"></i> Upload Photo
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Crop Selection -->
+                    <div class="crop-selection-section">
+                        <label class="crop-label">
+                            <i class="fas fa-seedling"></i> Select Crop Type
+                        </label>
+                        <select id="crop-type" class="crop-select" required>
+                            <option value="">-- Select Crop Type --</option>
+                            <option value="vegetable">🥬 Vegetable</option>
+                            <option value="fruit">🍎 Fruit</option>
+                            <option value="grain">🌾 Grain</option>
+                            <option value="legume">🫘 Legume</option>
+                            <option value="spice">🌶️ Spice</option>
+                            <option value="herb">🌿 Herb</option>
+                            <option value="flower">🌸 Flower</option>
+                            <option value="tree">🌳 Tree</option>
+                            <option value="shrub">🌿 Shrub</option>
+                            <option value="tuber">🥔 Tuber</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="action-buttons-container" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <button type="button" class="btn-analyze" onclick="analyzeDisease()" id="analyze-btn" style="flex: 1;">
+                            <i class="fas fa-search"></i> <span>Analyze Disease</span>
+                        </button>
+                        <button type="button" class="btn-discard" onclick="discardAndReset()" id="discard-btn" style="display: none; flex: 1;">
+                            <i class="fas fa-trash-alt"></i> <span>Discard & Start New</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Hidden file input -->
+                    <input type="file" id="disease-image" accept="image/*" onchange="handleDiseaseUpload(event)" hidden>
+                    
+                    <!-- Results -->
+                    <div id="disease-result" class="disease-result-container hidden"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Confirmation Modal -->
+        <div id="confirm-discard-modal" class="modal" style="display: none;">
+            <div class="modal-content confirm-modal" style="max-width: 450px; padding: 0; border-radius: 16px; overflow: hidden;">
+                <div class="confirm-header">
+                    <div class="confirm-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="confirm-title">Confirm Discard</h3>
+                </div>
+                <div class="confirm-body">
+                    <p class="confirm-message">Are you sure you want to discard the current image and start over?</p>
+                    <div class="confirm-list">
+                        <div class="confirm-item">
+                            <i class="fas fa-image"></i>
+                            <span>Current image</span>
+                        </div>
+                        <div class="confirm-item">
+                            <i class="fas fa-seedling"></i>
+                            <span>Crop selection</span>
+                        </div>
+                        <div class="confirm-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analysis results</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="confirm-footer">
+                    <button class="confirm-btn cancel-btn" onclick="closeConfirmModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button class="confirm-btn confirm-discard-btn" onclick="confirmDiscard()">
+                        <i class="fas fa-trash-alt"></i> Discard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weather Modal -->
+        <div id="weather-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('weather-modal')">&times;</span>
+                <h2><i class="fas fa-cloud-sun"></i> Weather Forecast</h2>
+                <div id="weather-modal-result">
+                    <div style="padding: 2rem; text-align: center;">
+                        <div class="loading" style="margin: 0 auto 1rem;"></div>
+                        <p style="font-size: 1.1rem; color: #666; margin: 0;">Loading weather data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Soil Modal -->
+        <div id="soil-modal" class="modal">
+            <div class="modal-content soil-health-modal" style="max-width: 700px;">
+                <div class="soil-modal-header">
+                    <div class="soil-header-content">
+                        <div class="soil-header-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h2 class="soil-modal-title">Soil Health Analysis</h2>
+                    </div>
+                    <span class="close-soil" onclick="closeModal('soil-modal')" title="Close">
+                        <i class="fas fa-times"></i>
+                    </span>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="soil-modal-body">
+                    
+                    <!-- Image Capture Card -->
+                    <div class="capture-card">
+                        <div class="camera-preview" id="soil-camera-preview">
+                            <i class="fas fa-seedling camera-placeholder" style="font-size: 4rem; color: #8b7355;"></i>
+                            <div class="image-preview-container" id="soil-image-preview-container" style="display: none;">
+                                <img id="soil-preview-image" src="" alt="Soil Preview">
+                                <button class="remove-image" onclick="removeSoilImage()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="capture-instruction">Upload a photo (handful or ground sample)</p>
+                        
+                        <!-- Action Buttons -->
+                        <div class="capture-buttons">
+                            <button class="btn-take-photo" onclick="takeSoilPhoto()">
+                                <i class="fas fa-camera"></i> Take Photo
+                            </button>
+                            <button class="btn-upload-photo" onclick="uploadSoilPhoto()">
+                                <i class="fas fa-upload"></i> Upload Photo
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons Section -->
+                    <div id="soil-analyze-section" style="display: none; margin-top: 1.5rem;">
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn-analyze" onclick="analyzeSoilFromImage()" style="flex: 1;">
+                                <i class="fas fa-search"></i> <span>Analyze Soil</span>
+                            </button>
+                            <button id="soil-discard-btn" class="btn-discard" onclick="discardSoilAndReset()" style="flex: 1;">
+                                <i class="fas fa-trash-alt"></i> <span>Discard & Start New</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Results -->
+                    <div id="soil-result" class="soil-result-container hidden" style="margin-top: 1.5rem;"></div>
+                </div>
+                
+                <!-- Hidden file input for soil -->
+                <input type="file" id="soil-file-input" accept="image/*" style="display: none;" onchange="handleSoilUpload(event)">
+            </div>
+        </div>
+        
+        <!-- Soil Discard Confirmation Modal -->
+        <div id="confirm-soil-discard-modal" class="modal" style="display: none;">
+            <div class="modal-content confirm-modal" style="max-width: 450px; padding: 0; border-radius: 16px; overflow: hidden;">
+                <div class="confirm-header">
+                    <div class="confirm-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="confirm-title">Confirm Discard</h3>
+                </div>
+                <div class="confirm-body">
+                    <p class="confirm-message">Are you sure you want to discard the current soil image and start over?</p>
+                    <div class="confirm-list">
+                        <div class="confirm-item">
+                            <i class="fas fa-image"></i>
+                            <span>Current soil image</span>
+                        </div>
+                        <div class="confirm-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analysis results</span>
+                        </div>
+                        <div class="confirm-item">
+                            <i class="fas fa-flask"></i>
+                            <span>Health score data</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="confirm-footer">
+                    <button class="btn-cancel" onclick="closeSoilConfirmModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button class="btn-confirm" onclick="confirmSoilDiscard()">
+                        <i class="fas fa-check"></i> Discard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Modal -->
+        <div id="market-modal" class="modal">
+            <div class="modal-content market-prices-modal" style="max-width: 700px;">
+                <span class="close" onclick="closeModal('market-modal')">&times;</span>
+                <h2 style="display: flex; align-items: center; gap: 0.5rem; color: var(--header-green); margin-bottom: 1.5rem;">
+                    <i class="fas fa-chart-line"></i> Live Market Prices
+                </h2>
+                <table id="market-table" class="market-prices-table">
+                    <thead>
+                        <tr>
+                            <th>Crop</th>
+                            <th>Price</th>
+                            <th>Trend</th>
+                            <th>Change</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Voice Modal -->
+        <div id="voice-modal" class="modal">
+            <div class="modal-content center-text">
+                <span class="close" onclick="closeModal('voice-modal')">&times;</span>
+                <h2><i class="fas fa-microphone"></i> Voice Assistant</h2>
+                <div class="voice-wave hidden" id="voice-wave">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p id="voice-status">Click the microphone to speak</p>
+                <button class="mic-btn-large" onclick="startVoice()"><i class="fas fa-microphone"></i></button>
+                <div id="voice-response" class="result-box hidden"></div>
+            </div>
+        </div>
+
+        <!-- Alerts Modal -->
+        <div id="alerts-modal" class="modal">
+            <div class="modal-content alerts-modal-content" style="max-width: 600px;">
+                <span class="close" onclick="closeModal('alerts-modal')">&times;</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2 style="display: flex; align-items: center; gap: 0.5rem; color: var(--header-green); margin: 0;">
+                        <i class="fas fa-bell"></i> Farm Alerts
+                    </h2>
+                    <button id="mute-alerts-btn" class="mute-toggle-btn" onclick="toggleAlertsMute()" title="Mute/Unmute notifications">
+                        <i class="fas fa-volume-up"></i>
+                        <span id="mute-status-text">Mute</span>
+                    </button>
+                </div>
+                <div id="mute-status-banner" class="mute-status-banner hidden">
+                    <i class="fas fa-volume-mute"></i>
+                    <span>Alert notifications are muted</span>
+                </div>
+                <div id="alerts-list" class="alerts-list">
+                    <div style="text-align: center; padding: 2rem;">
+                        <div class="loading" style="margin: 0 auto 1rem;"></div>
+                        <p style="color: #666;">Loading alerts...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Real-time Notification Toast -->
+        <div id="notification-toast" class="notification-toast hidden">
+            <div class="notification-content">
+                <div class="notification-icon"></div>
+                <div class="notification-text">
+                    <div class="notification-title"></div>
+                    <div class="notification-message"></div>
+                </div>
+                <button class="notification-close" onclick="closeNotification()">&times;</button>
+            </div>
+        </div>
+
+        <!-- Yield Modal -->
+        <div id="yield-modal" class="modal">
+            <div class="modal-content yield-predictor-modal" style="max-width: 500px;">
+                <span class="close" onclick="closeModal('yield-modal')">&times;</span>
+                <h2 style="display: flex; align-items: center; gap: 0.5rem; color: var(--header-green); margin-bottom: 1.5rem;">
+                    <i class="fas fa-chart-line"></i> Yield Predictor
+                </h2>
+                
+                <div class="yield-form-container">
+                    <div class="form-group">
+                        <label for="yield-crop-type">
+                            <i class="fas fa-seedling"></i> Crop Type
+                        </label>
+                        <select id="yield-crop-type" class="form-input" required>
+                            <option value="">-- Select Crop Type --</option>
+                            <option value="wheat">🌾 Wheat</option>
+                            <option value="rice">🌾 Rice</option>
+                            <option value="corn">🌽 Corn</option>
+                            <option value="barley">🌾 Barley</option>
+                            <option value="tomato">🍅 Tomato</option>
+                            <option value="potato">🥔 Potato</option>
+                            <option value="cotton">🌿 Cotton</option>
+                            <option value="sugarcane">🌾 Sugarcane</option>
+                            <option value="soybean">🫘 Soybean</option>
+                            <option value="millet">🌾 Millet</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="yield-soil-type">
+                            <i class="fas fa-mountain"></i> Soil Type
+                        </label>
+                        <select id="yield-soil-type" class="form-input" required>
+                            <option value="">-- Select Soil Type --</option>
+                            <option value="clay">🏺 Clay</option>
+                            <option value="loam">🌱 Loam</option>
+                            <option value="sandy">🏖️ Sandy</option>
+                            <option value="silt">🌊 Silt</option>
+                            <option value="clay_loam">🏺 Clay Loam</option>
+                            <option value="sandy_loam">🏖️ Sandy Loam</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="yield-land-area">
+                            <i class="fas fa-ruler-combined"></i> Land Area (Acres)
+                        </label>
+                        <input type="number" id="yield-land-area" class="form-input" placeholder="Enter land area" min="0.1" step="0.1" required>
+                    </div>
+                    
+                    <button class="btn-calculate-yield" onclick="calculateYield()">
+                        <i class="fas fa-calculator"></i> Calculate
+                    </button>
+                </div>
+                
+                <div id="yield-result" class="yield-result-container hidden"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

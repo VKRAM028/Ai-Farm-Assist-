@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Assistant for Sustainable Agriculture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>🌱 AgriAI</h1>
+                    <p>Dashboard</p>
+                </div>
+                <div class="nav-buttons">
+                    <span id="usernameDisplay" class="username"></span>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Dashboard Navigation -->
+            <nav class="dashboard-nav">
+                <button class="nav-tab active" onclick="showSection('crop-recommendation')">🌾 Crop Recommendation</button>
+                <button class="nav-tab" onclick="showSection('weather')">🌡️ Weather & Yield</button>
+                <button class="nav-tab" onclick="showSection('soil')">🔬 Soil Analysis</button>
+                <button class="nav-tab" onclick="showSection('disease')">🐛 Disease Detection</button>
+                <button class="nav-tab" onclick="showSection('water')">💧 Water Management</button>
+                <button class="nav-tab" onclick="showSection('tips')">💡 Farming Tips</button>
+                <button class="nav-tab" onclick="showSection('market')">📊 Market Prices</button>
+            </nav>
+
+            <!-- Crop Recommendation Section -->
+            <section id="crop-recommendation" class="dashboard-section active">
+                <h2>Crop Recommendation</h2>
+                <div class="form-card">
+                    <form id="cropRecommendationForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="soilType">Soil Type</label>
+                                <select id="soilType" required>
+                                    <option value="">Select Soil Type</option>
+                                    <option value="Loamy">Loamy</option>
+                                    <option value="Clay">Clay</option>
+                                    <option value="Sandy">Sandy</option>
+                                    <option value="Sandy loam">Sandy loam</option>
+                                    <option value="Black soil">Black soil</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="season">Season</label>
+                                <select id="season" required>
+                                    <option value="">Select Season</option>
+                                    <option value="Winter">Winter</option>
+                                    <option value="Summer">Summer</option>
+                                    <option value="Monsoon">Monsoon</option>
+                                    <option value="All seasons">All seasons</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="waterAvailability">Water Availability</label>
+                                <select id="waterAvailability" required>
+                                    <option value="">Select Water Availability</option>
+                                    <option value="High">High</option>
+                                    <option value="Moderate">Moderate</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" placeholder="Enter location" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Get Recommendations</button>
+                    </form>
+                </div>
+                <div id="cropRecommendations" class="results-container"></div>
+            </section>
+
+            <!-- Weather & Yield Section -->
+            <section id="weather" class="dashboard-section">
+                <h2>Weather & Yield Prediction</h2>
+                <div class="form-card">
+                    <form id="weatherForm">
+                        <div class="form-group">
+                            <label for="weatherLocation">Location</label>
+                            <input type="text" id="weatherLocation" placeholder="Enter location" value="Farm A">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Get Weather Data</button>
+                    </form>
+                </div>
+                <div id="weatherResults" class="results-container"></div>
+            </section>
+
+            <!-- Soil Analysis Section -->
+            <section id="soil" class="dashboard-section">
+                <h2>Soil Health Analysis</h2>
+                <div class="form-card">
+                    <form id="soilAnalysisForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="soilPH">pH Level (0-14)</label>
+                                <input type="number" id="soilPH" step="0.1" min="0" max="14" value="7.0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nitrogen">Nitrogen (ppm)</label>
+                                <input type="number" id="nitrogen" step="0.1" min="0" value="20" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phosphorus">Phosphorus (ppm)</label>
+                                <input type="number" id="phosphorus" step="0.1" min="0" value="15" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="potassium">Potassium (ppm)</label>
+                                <input type="number" id="potassium" step="0.1" min="0" value="200" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="organicMatter">Organic Matter (%)</label>
+                                <input type="number" id="organicMatter" step="0.1" min="0" max="100" value="3.0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="soilLocation">Location</label>
+                                <input type="text" id="soilLocation" placeholder="Enter location" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Analyze Soil</button>
+                    </form>
+                </div>
+                <div id="soilResults" class="results-container"></div>
+            </section>
+
+            <!-- Disease Detection Section -->
+            <section id="disease" class="dashboard-section">
+                <h2>Pest & Disease Detection</h2>
+                <div class="form-card">
+                    <form id="diseaseDetectionForm">
+                        <div class="form-group">
+                            <label for="cropType">Crop Type</label>
+                            <select id="cropType" required>
+                                <option value="">Select Crop</option>
+                                <option value="tomato">Tomato</option>
+                                <option value="wheat">Wheat</option>
+                                <option value="rice">Rice</option>
+                                <option value="corn">Corn</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="diseaseImage">Upload Crop Image</label>
+                            <input type="file" id="diseaseImage" accept="image/*" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Detect Disease</button>
+                    </form>
+                </div>
+                <div id="diseaseResults" class="results-container"></div>
+            </section>
+
+            <!-- Water Management Section -->
+            <section id="water" class="dashboard-section">
+                <h2>Water Management</h2>
+                <div class="form-card">
+                    <form id="waterManagementForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="waterCropType">Crop Type</label>
+                                <select id="waterCropType" required>
+                                    <option value="">Select Crop</option>
+                                    <option value="rice">Rice</option>
+                                    <option value="wheat">Wheat</option>
+                                    <option value="corn">Corn</option>
+                                    <option value="tomato">Tomato</option>
+                                    <option value="cotton">Cotton</option>
+                                    <option value="sugarcane">Sugarcane</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="soilMoisture">Soil Moisture (%)</label>
+                                <input type="number" id="soilMoisture" min="0" max="100" value="50" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="weatherCondition">Weather Condition</label>
+                                <select id="weatherCondition" required>
+                                    <option value="normal">Normal</option>
+                                    <option value="hot_dry">Hot & Dry</option>
+                                    <option value="rainy">Rainy</option>
+                                    <option value="cool">Cool</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="growthStage">Growth Stage</label>
+                                <select id="growthStage" required>
+                                    <option value="vegetative">Vegetative</option>
+                                    <option value="flowering">Flowering</option>
+                                    <option value="fruiting">Fruiting</option>
+                                    <option value="maturity">Maturity</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Get Water Recommendations</button>
+                    </form>
+                </div>
+                <div id="waterResults" class="results-container"></div>
+            </section>
+
+            <!-- Farming Tips Section -->
+            <section id="tips" class="dashboard-section">
+                <h2>Sustainable Farming Tips</h2>
+                <div id="tipsResults" class="results-container"></div>
+            </section>
+
+            <!-- Market Prices Section -->
+            <section id="market" class="dashboard-section">
+                <h2>Market Prices</h2>
+                <div id="marketResults" class="results-container"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 AgriAI - Sustainable Agriculture Assistant. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
+

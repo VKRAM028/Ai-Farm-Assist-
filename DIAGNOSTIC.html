@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Diagnostic Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+        }
+        .error {
+            border-left-color: #e74c3c;
+        }
+        .success {
+            border-left-color: #2ecc71;
+        }
+        .warning {
+            border-left-color: #f39c12;
+        }
+        button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #229954;
+        }
+        .status {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .status.ok { background: #2ecc71; }
+        .status.error { background: #e74c3c; }
+        .status.loading { background: #f39c12; }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Server Diagnostic Tool</h1>
+    
+    <div class="test-box">
+        <h2>Quick Tests</h2>
+        <button onclick="runAllTests()">Run All Tests</button>
+        <button onclick="window.open('http://localhost:5001', '_blank')">Open Main App</button>
+    </div>
+    
+    <div id="results"></div>
+    
+    <script>
+        const API_BASE = 'http://localhost:5001';
+        
+        async function testEndpoint(url, name) {
+            const resultDiv = document.createElement('div');
+            resultDiv.className = 'test-box loading';
+            resultDiv.innerHTML = `<span class="status loading"></span><strong>${name}:</strong> Testing...`;
+            document.getElementById('results').appendChild(resultDiv);
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                resultDiv.className = 'test-box success';
+                resultDiv.innerHTML = `
+                    <span class="status ok"></span><strong>${name}:</strong> ✅ Working
+                    <pre>${JSON.stringify(data, null, 2).substring(0, 200)}...</pre>
+                `;
+                return true;
+            } catch (error) {
+                resultDiv.className = 'test-box error';
+                resultDiv.innerHTML = `
+                    <span class="status error"></span><strong>${name}:</strong> ❌ Failed
+                    <pre>Error: ${error.message}</pre>
+                `;
+                return false;
+            }
+        }
+        
+        async function runAllTests() {
+            document.getElementById('results').innerHTML = '';
+            
+            const tests = [
+                { url: `${API_BASE}/api/market-prices`, name: 'Market Prices API' },
+                { url: `${API_BASE}/api/weather-yield`, name: 'Weather API' },
+                { url: `${API_BASE}/`, name: 'Main Page' }
+            ];
+            
+            for (const test of tests) {
+                await testEndpoint(test.url, test.name);
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+            
+            // Test static files
+            const cssTest = document.createElement('div');
+            cssTest.className = 'test-box';
+            cssTest.innerHTML = '<span class="status loading"></span><strong>CSS File:</strong> Testing...';
+            document.getElementById('results').appendChild(cssTest);
+            
+            try {
+                const cssResponse = await fetch(`${API_BASE}/css/style.css`);
+                if (cssResponse.ok) {
+                    cssTest.className = 'test-box success';
+                    cssTest.innerHTML = '<span class="status ok"></span><strong>CSS File:</strong> ✅ Accessible';
+                } else {
+                    throw new Error('CSS not found');
+                }
+            } catch (error) {
+                cssTest.className = 'test-box error';
+                cssTest.innerHTML = `<span class="status error"></span><strong>CSS File:</strong> ❌ Not accessible`;
+            }
+        }
+        
+        // Auto-run on load
+        window.onload = () => {
+            setTimeout(runAllTests, 500);
+        };
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Disease Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .test-box {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        pre {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Disease Detection Test</h1>
+    
+    <div class="test-box">
+        <h3>Test API Directly</h3>
+        <input type="file" id="test-file" accept="image/*">
+        <select id="test-crop">
+            <option value="tomato">Tomato</option>
+            <option value="wheat">Wheat</option>
+            <option value="rice">Rice</option>
+            <option value="corn">Corn</option>
+        </select>
+        <button onclick="testAPI()">Test API</button>
+        <div id="api-result"></div>
+    </div>
+    
+    <div class="test-box">
+        <h3>Test Functions</h3>
+        <button onclick="testOpenModal()">Test openModal()</button>
+        <button onclick="testAnalyzeDisease()">Test analyzeDisease()</button>
+        <div id="function-result"></div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:5001';
+        
+        async function testAPI() {
+            const fileInput = document.getElementById('test-file');
+            const cropType = document.getElementById('test-crop').value;
+            const resultDiv = document.getElementById('api-result');
+            
+            if (!fileInput.files[0]) {
+                resultDiv.innerHTML = '<p style="color: red;">Please select an image file</p>';
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            formData.append('crop_type', cropType);
+            
+            resultDiv.innerHTML = '<p>Testing API...</p>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/detect-disease`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                resultDiv.innerHTML = `
+                    <h4>✅ API Response:</h4>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h4>❌ API Error:</h4>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+        
+        function testOpenModal() {
+            const resultDiv = document.getElementById('function-result');
+            try {
+                // Check if function exists
+                if (typeof openModal === 'function') {
+                    resultDiv.innerHTML = '<p style="color: green;">✅ openModal() function exists</p>';
+                } else {
+                    resultDiv.innerHTML = '<p style="color: red;">❌ openModal() function NOT found</p>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+        
+        function testAnalyzeDisease() {
+            const resultDiv = document.getElementById('function-result');
+            try {
+                if (typeof analyzeDisease === 'function') {
+                    resultDiv.innerHTML = '<p style="color: green;">✅ analyzeDisease() function exists</p>';
+                } else {
+                    resultDiv.innerHTML = '<p style="color: red;">❌ analyzeDisease() function NOT found</p>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
+
